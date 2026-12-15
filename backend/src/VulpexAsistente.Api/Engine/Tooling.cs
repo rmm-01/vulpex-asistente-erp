@@ -1,7 +1,7 @@
 using System.Text.Json;
-using NexoAsistente.Api.Models;
+using VulpexAsistente.Api.Models;
 
-namespace NexoAsistente.Api.Engine;
+namespace VulpexAsistente.Api.Engine;
 
 public interface IAssistantTool
 {

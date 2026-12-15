@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\NexoAsistente.Api\NexoAsistente.Api.csproj" />
+    <ProjectReference Include="..\..\src\VulpexAsistente.Api\VulpexAsistente.Api.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,9 +1,9 @@
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
-using NexoAsistente.Api.Models;
+using VulpexAsistente.Api.Models;
 
-namespace NexoAsistente.Api.Engine;
+namespace VulpexAsistente.Api.Engine;
 
 /// <summary>
 /// Adaptador real para la API de Messages de Anthropic. Solo se usa si Asistente:Proveedor=anthropic

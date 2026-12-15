@@ -1,12 +1,12 @@
 using System.Text.Json;
-using NexoAsistente.Api.Models;
+using VulpexAsistente.Api.Models;
 
-namespace NexoAsistente.Api.Engine;
+namespace VulpexAsistente.Api.Engine;
 
 public sealed class AssistantOrchestrator
 {
     private const string PromptSistema = """
-        Eres Nexo, un asistente de gestión para un ERP de demostración. Responde en español, con claridad y brevedad.
+        Eres Vulpex, un asistente de gestión para un ERP de demostración. Responde en español, con claridad y brevedad.
         Usa las herramientas para consultar los datos antes de afirmar cifras y nunca inventes resultados.
         Las escrituras (por ejemplo una reposición de stock) solo se crean como propuesta pendiente de aprobación; nunca las ejecutes por tu cuenta.
         Si necesitas SQL libre usa consultar_sql, que solo permite SELECT/WITH de solo lectura sobre la base de demostración.

@@ -1,4 +1,4 @@
-namespace NexoAsistente.Api.Models;
+namespace VulpexAsistente.Api.Models;
 
 public sealed record ToolCall(string Id, string Name, string ArgumentsJson);
 

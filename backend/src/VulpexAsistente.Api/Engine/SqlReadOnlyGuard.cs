@@ -1,6 +1,6 @@
 using System.Text.RegularExpressions;
 
-namespace NexoAsistente.Api.Engine;
+namespace VulpexAsistente.Api.Engine;
 
 public sealed record SqlValidationResult(bool EsValida, string? Error, string Sql);
 

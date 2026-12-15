@@ -1,8 +1,8 @@
 using System.Text.Json;
-using NexoAsistente.Api.Engine;
-using NexoAsistente.Api.Models;
+using VulpexAsistente.Api.Engine;
+using VulpexAsistente.Api.Models;
 
-namespace NexoAsistente.Api.Endpoints;
+namespace VulpexAsistente.Api.Endpoints;
 
 public static class ApiEndpoints
 {
@@ -13,14 +13,14 @@ public static class ApiEndpoints
         app.MapGet("/api/salud", (IChatModel modelo, IConfiguration configuracion) => Results.Ok(new
         {
             ok = true,
-            nombre = "Nexo Asistente ERP",
+            nombre = "Vulpex Asistente ERP",
             version = "1.0.0",
             modo = modelo is DemoChatModel ? "demo" : "anthropic",
         }));
 
         app.MapGet("/api/info", (ToolRegistry herramientas, IChatModel modelo, IConfiguration configuracion) => Results.Ok(new
         {
-            nombre = "Nexo Asistente ERP",
+            nombre = "Vulpex Asistente ERP",
             version = "1.0.0",
             modo = modelo is DemoChatModel ? "demo" : "anthropic",
             proveedor = modelo is DemoChatModel ? "demo" : "anthropic",

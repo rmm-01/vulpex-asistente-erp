@@ -9,7 +9,7 @@
     </marker>
   </defs>
   <rect width="1040" height="520" rx="18" fill="url(#fondo)"/>
-  <text x="34" y="46" fill="#eef3ff" font-size="22" font-weight="700">Nexo Asistente ERP · arquitectura</text>
+  <text x="34" y="46" fill="#eef3ff" font-size="22" font-weight="700">Vulpex Asistente ERP · arquitectura</text>
   <text x="34" y="70" fill="#93a4c8" font-size="13">Angular + .NET minimal API + SQLite solo lectura · streaming SSE · propuestas con aprobación</text>
 
   <rect x="34" y="110" width="240" height="160" rx="14" fill="#17203a" stroke="#2dd4bf" stroke-opacity=".55"/>

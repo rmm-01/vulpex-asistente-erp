@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace NexoAsistente.Api.Engine.Tools;
+namespace VulpexAsistente.Api.Engine.Tools;
 
 internal static class JsonUtils
 {

@@ -1,4 +1,4 @@
-# Nexo Asistente ERP · backend .NET + frontend Angular
+# Vulpex Asistente ERP · backend .NET + frontend Angular
 
 Asistente de gestión para un ERP de demostración: recibe preguntas en lenguaje natural, decide qué herramienta consultar, ejecuta consultas **SQL de solo lectura** sobre una base SQLite con datos ficticios, transmite la respuesta por **SSE** y deja las escrituras como **propuestas pendientes de aprobación** en una bandeja.
 
@@ -32,10 +32,10 @@ Requisitos: .NET SDK 10, Node.js 20+ (probado con Node 24).
 
 ```bash
 cd backend
-dotnet run --project src/NexoAsistente.Api --urls http://127.0.0.1:5080
+dotnet run --project src/VulpexAsistente.Api --urls http://127.0.0.1:5080
 ```
 
-La base SQLite de demostración se crea y siembra automáticamente en `backend/src/NexoAsistente.Api/data/nexo-demo.db`.
+La base SQLite de demostración se crea y siembra automáticamente en `backend/src/VulpexAsistente.Api/data/vulpex-demo.db`.
 
 ### 2. Frontend (desarrollo)
 
@@ -57,7 +57,7 @@ El build de Angular se puede emitir dentro del backend y servirlo desde la misma
 cd frontend
 npm run build
 cd ../backend
-dotnet run --project src/NexoAsistente.Api --urls http://127.0.0.1:5080
+dotnet run --project src/VulpexAsistente.Api --urls http://127.0.0.1:5080
 ```
 
 Luego abre `http://127.0.0.1:5080`.
@@ -66,7 +66,7 @@ Luego abre `http://127.0.0.1:5080`.
 
 ```bash
 cd backend
-dotnet test NexoAsistente.slnx
+dotnet test VulpexAsistente.slnx
 ```
 
 ## Preguntas de ejemplo
@@ -87,7 +87,7 @@ Por defecto `Asistente:Proveedor` es `demo`, por lo que no se hace ninguna llama
 $env:ANTHROPIC_API_KEY = "tu-clave"
 $env:Asistente__Proveedor = "anthropic"
 $env:Asistente__Modelo = "claude-sonnet-4-5"
-dotnet run --project backend/src/NexoAsistente.Api --urls http://127.0.0.1:5080
+dotnet run --project backend/src/VulpexAsistente.Api --urls http://127.0.0.1:5080
 ```
 
 Si `Proveedor=anthropic` pero no hay clave, la app registra un aviso y usa el motor demo local. El prompt del sistema pide consultar con herramientas antes de responder y no ejecutar escrituras; las propuestas siguen requiriendo aprobación.
@@ -106,8 +106,8 @@ Si `Proveedor=anthropic` pero no hay clave, la app registra un aviso y usa el mo
 
 ```
 backend/
-  NexoAsistente.slnx
-  src/NexoAsistente.Api/
+  VulpexAsistente.slnx
+  src/VulpexAsistente.Api/
     Program.cs                 DI, CORS, estáticos y arranque
     Data/DemoDatabase.cs       Esquema y datos ficticios SQLite
     Engine/
@@ -122,7 +122,7 @@ backend/
       Tools/                   Herramientas fijas y de SQL
     Endpoints/ApiEndpoints.cs  Rutas HTTP y streaming SSE
     Models/ChatModels.cs       DTOs y modelos internos
-  tests/NexoAsistente.Tests/   Pruebas xUnit (35)
+  tests/VulpexAsistente.Tests/   Pruebas xUnit (35)
 frontend/
   src/app/
     app.ts / app.html / app.css  UI Angular con signals

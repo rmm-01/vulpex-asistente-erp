@@ -1,6 +1,6 @@
-using NexoAsistente.Api.Engine;
+using VulpexAsistente.Api.Engine;
 
-namespace NexoAsistente.Tests;
+namespace VulpexAsistente.Tests;
 
 public sealed class SqlReadOnlyGuardTests
 {

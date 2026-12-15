@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="src/NexoAsistente.Api/NexoAsistente.Api.csproj" />
-  <Project Path="tests/NexoAsistente.Tests/NexoAsistente.Tests.csproj" />
-</Solution>

@@ -1,8 +1,8 @@
-using NexoAsistente.Api.Data;
-using NexoAsistente.Api.Endpoints;
-using NexoAsistente.Api.Engine;
-using NexoAsistente.Api.Engine.Tools;
-using NexoAsistente.Api.Models;
+using VulpexAsistente.Api.Data;
+using VulpexAsistente.Api.Endpoints;
+using VulpexAsistente.Api.Engine;
+using VulpexAsistente.Api.Engine.Tools;
+using VulpexAsistente.Api.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,7 +20,7 @@ builder.Services.AddSingleton(sp =>
 {
     var entorno = sp.GetRequiredService<IHostEnvironment>();
     var configuracion = sp.GetRequiredService<IConfiguration>();
-    var ruta = configuracion["Asistente:RutaBaseDatos"] ?? Path.Combine("data", "nexo-demo.db");
+    var ruta = configuracion["Asistente:RutaBaseDatos"] ?? Path.Combine("data", "vulpex-demo.db");
     if (!Path.IsPathRooted(ruta)) ruta = Path.Combine(entorno.ContentRootPath, ruta);
     return new DemoDatabase(ruta);
 });

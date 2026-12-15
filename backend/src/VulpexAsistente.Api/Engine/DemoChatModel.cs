@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.RegularExpressions;
-using NexoAsistente.Api.Models;
+using VulpexAsistente.Api.Models;
 
-namespace NexoAsistente.Api.Engine;
+namespace VulpexAsistente.Api.Engine;
 
 /// <summary>
 /// Modelo determinista para la demo local. No es un LLM: devuelve tool calls con el mismo

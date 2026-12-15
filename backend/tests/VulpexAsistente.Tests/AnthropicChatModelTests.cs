@@ -1,10 +1,10 @@
 using System.Net;
 using System.Text;
 using System.Text.Json;
-using NexoAsistente.Api.Engine;
-using NexoAsistente.Api.Models;
+using VulpexAsistente.Api.Engine;
+using VulpexAsistente.Api.Models;
 
-namespace NexoAsistente.Tests;
+namespace VulpexAsistente.Tests;
 
 public sealed class AnthropicChatModelTests
 {

@@ -1,12 +1,12 @@
 using System.Text.Json;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
-using NexoAsistente.Api.Data;
-using NexoAsistente.Api.Engine;
-using NexoAsistente.Api.Engine.Tools;
-using NexoAsistente.Api.Models;
+using VulpexAsistente.Api.Data;
+using VulpexAsistente.Api.Engine;
+using VulpexAsistente.Api.Engine.Tools;
+using VulpexAsistente.Api.Models;
 
-namespace NexoAsistente.Tests;
+namespace VulpexAsistente.Tests;
 
 public sealed class AssistantEngineTests : IDisposable
 {
@@ -20,7 +20,7 @@ public sealed class AssistantEngineTests : IDisposable
 
     public AssistantEngineTests()
     {
-        _carpeta = Path.Combine(Path.GetTempPath(), "nexo-tests-" + Guid.NewGuid().ToString("N"));
+        _carpeta = Path.Combine(Path.GetTempPath(), "vulpex-tests-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_carpeta);
         _database = new DemoDatabase(Path.Combine(_carpeta, "demo.db"));
         _configuracion = new ConfigurationBuilder()

@@ -5,7 +5,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 
-namespace NexoAsistente.Tests;
+namespace VulpexAsistente.Tests;
 
 public sealed class ApiIntegrationTests : IDisposable
 {
@@ -15,7 +15,7 @@ public sealed class ApiIntegrationTests : IDisposable
 
     public ApiIntegrationTests()
     {
-        _carpeta = Path.Combine(Path.GetTempPath(), "nexo-api-tests-" + Guid.NewGuid().ToString("N"));
+        _carpeta = Path.Combine(Path.GetTempPath(), "vulpex-api-tests-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(_carpeta);
         var rutaDb = Path.Combine(_carpeta, "demo.db");
         _fabrica = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>

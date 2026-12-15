@@ -1,8 +1,8 @@
 using System.Text.Json;
-using NexoAsistente.Api.Data;
-using NexoAsistente.Api.Models;
+using VulpexAsistente.Api.Data;
+using VulpexAsistente.Api.Models;
 
-namespace NexoAsistente.Api.Engine.Tools;
+namespace VulpexAsistente.Api.Engine.Tools;
 
 public sealed class DescribirTablasTool : IAssistantTool
 {

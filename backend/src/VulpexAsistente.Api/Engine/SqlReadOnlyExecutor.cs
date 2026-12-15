@@ -1,8 +1,8 @@
 using System.Globalization;
-using NexoAsistente.Api.Data;
-using NexoAsistente.Api.Models;
+using VulpexAsistente.Api.Data;
+using VulpexAsistente.Api.Models;
 
-namespace NexoAsistente.Api.Engine;
+namespace VulpexAsistente.Api.Engine;
 
 public sealed class SqlReadOnlyExecutor
 {
