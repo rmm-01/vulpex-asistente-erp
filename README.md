@@ -12,17 +12,19 @@ Proyecto de portafolio, creado desde cero con una marca genérica y sin datos ni
 
 - **Backend .NET 10 minimal API**:
   - Bucle de *tool-calling* en `AssistantOrchestrator` con historial por conversación y tope de pasos.
-  - 7 herramientas: ventas por periodo, stock crítico, equipos en taller, órdenes por vencer, describir tablas, `consultar_sql` y `proponer_reposicion`.
+  - 11 herramientas: ventas por periodo, cuentas por cobrar, stock crítico, equipos en taller, órdenes y compras pendientes, requerimientos pendientes, describir tablas, `consultar_sql`, `proponer_reposicion` y `proponer_requerimiento`.
+  - Roles de demostración (Administrador, Gerencia, Ventas, Almacén, Logística) que filtran las herramientas disponibles y bloquean propuestas no permitidas.
   - **Doble barrera para SQL libre**: validador `SqlReadOnlyGuard` (solo `SELECT`/`WITH`, una sentencia, sin comentarios ni comandos peligrosos) + conexión SQLite abierta en modo `ReadOnly`, timeout de 3 segundos y límite de filas.
   - **Propuestas con aprobación**: las herramientas no escriben datos; crean borradores que se aprueban o rechazan por API.
   - **Proveedor demo determinista** (`DemoChatModel`) para correr sin API keys, y **adaptador real de Anthropic** (`AnthropicChatModel`) usando la API de Messages y tool use.
   - **Streaming SSE** con eventos `inicio`, `herramienta`, `texto`, `tabla`, `propuesta`, `fin` y `error`.
   - **CORS acotado** a los orígenes de desarrollo configurados.
 - **Frontend Angular 22**:
-  - Chat con streaming, indicador de herramienta, tablas dinámicas y tarjetas de propuesta.
+  - Chat con streaming, indicador de herramienta, tablas dinámicas con copiar/CSV y tarjetas de propuesta.
+  - Selector de rol de demostración, dictado por voz y lectura en voz alta opcional de respuestas.
   - Bandeja lateral con todas las propuestas y acciones Aprobar / Rechazar.
   - UI responsive con Angular signals y control flow moderno (`@if`, `@for`), sin librerías extra.
-- **35 pruebas automáticas** en xUnit: validador SQL, herramientas, orquestador, conversación, propuestas, API SSE con `WebApplicationFactory` y adaptador de Anthropic con HTTP simulado.
+- **38 pruebas automáticas** en xUnit: validador SQL, herramientas, orquestador, conversación, roles, propuestas, API SSE con `WebApplicationFactory` y adaptador de Anthropic con HTTP simulado.
 
 ## Cómo correrlo
 
@@ -138,7 +140,7 @@ docs/                            Captura y diagrama
 - **Sin secretos en el repo**: la clave de Anthropic se lee de entorno/configuración local; los datos son ficticios.
 - **Sin autenticación en la demo**: pensado para correr local; un despliegue real necesita login, cuotas y auditoría.
 - **Propuestas en memoria**: se pierden al reiniciar el backend; no ejecutan acciones reales.
-- **No incluye**: RAG sobre documentos, adjuntos, voz, memoria entre sesiones ni persistencia del historial en base de datos. El foco es el bucle de herramientas, el guard SQL, el streaming y la aprobación de escrituras.
+- **No incluye**: RAG sobre documentos, adjuntos, memoria entre sesiones ni persistencia del historial en base de datos. El foco es el bucle de herramientas, los roles, el guard SQL, el streaming, la voz y la aprobación de escrituras.
 
 ## Licencia
 

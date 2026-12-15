@@ -3,8 +3,8 @@ import { EventoAsistente, InfoAsistente, Propuesta } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class AsistenteService {
-  async obtenerInfo(): Promise<InfoAsistente> {
-    const respuesta = await fetch('/api/info');
+  async obtenerInfo(rol = 'ADMINISTRADOR'): Promise<InfoAsistente> {
+    const respuesta = await fetch(`/api/info?rol=${encodeURIComponent(rol)}`);
     if (!respuesta.ok) throw new Error('No se pudo cargar la información del asistente.');
     return (await respuesta.json()) as InfoAsistente;
   }
@@ -33,11 +33,12 @@ export class AsistenteService {
     mensaje: string,
     conversacionId: string | null,
     alEvento: (evento: EventoAsistente) => void,
+    rol = 'ADMINISTRADOR',
   ): Promise<void> {
     const respuesta = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mensaje, conversacionId }),
+      body: JSON.stringify({ mensaje, conversacionId, rol }),
     });
     if (!respuesta.ok || !respuesta.body) {
       throw new Error('No se pudo conectar con el asistente.');

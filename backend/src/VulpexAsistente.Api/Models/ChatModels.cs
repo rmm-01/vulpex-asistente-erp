@@ -53,7 +53,7 @@ public sealed record AssistantRunResult(
     string Texto,
     IReadOnlyList<string> HerramientasUsadas);
 
-public sealed record ChatRequestDto(string? Mensaje, string? ConversacionId);
+public sealed record ChatRequestDto(string? Mensaje, string? ConversacionId, string? Rol = null);
 
 public sealed record DecisionDto(string? Decision);
 

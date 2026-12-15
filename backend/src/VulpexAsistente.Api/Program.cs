@@ -33,6 +33,10 @@ builder.Services.AddSingleton<IAssistantTool, StockCriticoTool>();
 builder.Services.AddSingleton<IAssistantTool, EquiposTool>();
 builder.Services.AddSingleton<IAssistantTool, OrdenesPorVencerTool>();
 builder.Services.AddSingleton<IAssistantTool, ProponerReposicionTool>();
+builder.Services.AddSingleton<IAssistantTool, CuentasPorCobrarTool>();
+builder.Services.AddSingleton<IAssistantTool, ComprasPendientesTool>();
+builder.Services.AddSingleton<IAssistantTool, RequerimientosPendientesTool>();
+builder.Services.AddSingleton<IAssistantTool, ProponerRequerimientoTool>();
 builder.Services.AddSingleton<IAssistantTool, DescribirTablasTool>();
 builder.Services.AddSingleton<IAssistantTool, ConsultarSqlTool>();
 

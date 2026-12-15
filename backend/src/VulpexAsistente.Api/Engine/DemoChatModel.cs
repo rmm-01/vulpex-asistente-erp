@@ -12,7 +12,7 @@ namespace VulpexAsistente.Api.Engine;
 public sealed partial class DemoChatModel : IChatModel
 {
     public const string TextoAyuda =
-        "Soy un asistente de demostración. Puedo consultar ventas del mes, stock crítico, equipos en taller, órdenes por vencer, describir tablas y preparar una propuesta de reposición. Prueba con: «¿Cuánto vendimos este mes?»";
+        "Soy un asistente de demostración. Puedo consultar ventas del mes, cuentas por cobrar, stock crítico, equipos en taller, órdenes y requerimientos pendientes, describir tablas y preparar propuestas de reposición o de requerimiento de compra. Prueba con: «¿Cuánto vendimos este mes?»";
 
     public Task<ModelTurn> GenerarAsync(ChatRequest request, CancellationToken ct)
     {
@@ -35,10 +35,34 @@ public sealed partial class DemoChatModel : IChatModel
             return Respuesta(TextoAyuda);
         }
 
+        bool Tiene(string nombre) => request.Tools.Any(t => t.Name.Equals(nombre, StringComparison.OrdinalIgnoreCase));
         string? herramienta = null;
         object? argumentos = null;
 
-        if (Regex.IsMatch(consulta, @"propuesta|reponer|reposicion|comprar|compra"))
+        if (Regex.IsMatch(consulta, @"requerimiento|solicitud de compra"))
+        {
+            if (Regex.IsMatch(consulta, @"pendiente|por aprobar|cola"))
+            {
+                herramienta = "requerimientos_pendientes";
+                argumentos = new { };
+            }
+            else if (Regex.IsMatch(consulta, @"propuesta|genera|generar|crea|crear|solicita|solicitar"))
+            {
+                herramienta = "proponer_requerimiento";
+                argumentos = new { descripcion = "Compra de repuestos y suministros", area = "Logística", monto = 2500 };
+            }
+        }
+        else if (Regex.IsMatch(consulta, @"cuentas?.{0,15}cobrar|cobranza|por cobrar|saldo pendiente|nos deben|deuda"))
+        {
+            herramienta = "cuentas_por_cobrar";
+            argumentos = new { };
+        }
+        else if (Regex.IsMatch(consulta, @"compras?.{0,20}pendiente|ordenes?.{0,20}pendiente|por recibir"))
+        {
+            herramienta = "compras_pendientes";
+            argumentos = new { };
+        }
+        else if (Regex.IsMatch(consulta, @"propuesta.{0,35}(reponer|reposicion|stock)|reponer|reposicion"))
         {
             herramienta = "proponer_reposicion";
             argumentos = new { };
@@ -70,6 +94,7 @@ public sealed partial class DemoChatModel : IChatModel
         }
 
         if (herramienta is null) return Respuesta(TextoAyuda);
+        if (!Tiene(herramienta)) return Respuesta("Tu rol no tiene permiso para esa consulta. Prueba con otra pregunta o cambia de rol en la demo.");
 
         var llamada = new ToolCall(
             $"demo_{request.Messages.Count}_{herramienta}",
@@ -99,6 +124,10 @@ public sealed partial class DemoChatModel : IChatModel
                 "equipos_taller" => RedactarEquipos(raiz),
                 "ordenes_por_vencer" => RedactarOrdenes(raiz),
                 "proponer_reposicion" => RedactarPropuesta(raiz),
+                "cuentas_por_cobrar" => RedactarCuentas(raiz),
+                "compras_pendientes" => RedactarComprasPendientes(raiz),
+                "requerimientos_pendientes" => RedactarRequerimientos(raiz),
+                "proponer_requerimiento" => RedactarPropuestaRequerimiento(raiz),
                 "describir_tablas" => RedactarTablas(raiz),
                 "consultar_sql" => RedactarSql(raiz),
                 _ => "Obtuve el resultado de la consulta.",
@@ -188,6 +217,37 @@ public sealed partial class DemoChatModel : IChatModel
         if (items == 0) return "No hay productos con stock crítico; no hace falta reponer.";
         var titulo = Texto(raiz, "titulo") ?? "Reposición de stock";
         return $"Preparé una propuesta de «{titulo}» con {items} productos. Queda pendiente de tu aprobación en la tarjeta.";
+    }
+
+    private static string RedactarCuentas(JsonElement raiz)
+    {
+        var cantidad = Entero(raiz, "cantidad");
+        if (cantidad == 0) return "No hay cuentas por cobrar con saldo pendiente.";
+        var total = Numero(raiz, "totalSaldo");
+        return $"Hay {cantidad} comprobantes con saldo por cobrar por un total de {total.ToString("N2", CultureInfo.InvariantCulture)} USD.";
+    }
+
+    private static string RedactarComprasPendientes(JsonElement raiz)
+    {
+        var cantidad = Entero(raiz, "cantidad");
+        if (cantidad == 0) return "No hay órdenes de compra pendientes.";
+        var total = Numero(raiz, "totalMonto");
+        return $"Hay {cantidad} órdenes de compra pendientes por un total de {total.ToString("N0", CultureInfo.InvariantCulture)} USD.";
+    }
+
+    private static string RedactarRequerimientos(JsonElement raiz)
+    {
+        var cantidad = Entero(raiz, "cantidad");
+        if (cantidad == 0) return "No hay requerimientos de compra pendientes.";
+        var total = Numero(raiz, "totalMonto");
+        return $"Hay {cantidad} requerimientos de compra pendientes por un total de {total.ToString("N0", CultureInfo.InvariantCulture)} USD.";
+    }
+
+    private static string RedactarPropuestaRequerimiento(JsonElement raiz)
+    {
+        var items = Entero(raiz, "cantidadItems");
+        var titulo = Texto(raiz, "titulo") ?? "Requerimiento de compra";
+        return $"Preparé una propuesta de «{titulo}» con {items} ítem. Queda pendiente de tu aprobación en la tarjeta.";
     }
 
     private static string RedactarTablas(JsonElement raiz)

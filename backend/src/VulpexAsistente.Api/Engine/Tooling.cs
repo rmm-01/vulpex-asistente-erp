@@ -25,6 +25,14 @@ public sealed class ToolRegistry
             .Select(t => new ToolDefinition(t.Name, t.Description, t.InputSchemaJson))
             .ToList();
 
+    public IReadOnlyList<ToolDefinition> DefinicionesPara(string? rol) =>
+        _tools.Values
+            .Where(t => Permisos.Permite(rol, t.Name))
+            .Select(t => new ToolDefinition(t.Name, t.Description, t.InputSchemaJson))
+            .ToList();
+
+    public bool Permitida(string? rol, string nombre) => Permisos.Permite(rol, nombre) && _tools.ContainsKey(nombre);
+
     public async Task<ToolExecutionResult> EjecutarAsync(string nombre, string argumentosJson, CancellationToken ct)
     {
         if (!_tools.TryGetValue(nombre, out var tool))

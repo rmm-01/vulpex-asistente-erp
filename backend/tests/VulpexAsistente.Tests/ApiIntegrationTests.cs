@@ -69,8 +69,34 @@ public sealed class ApiIntegrationTests : IDisposable
 
         var info = await _cliente.GetFromJsonAsync<JsonElement>("/api/info");
         Assert.Equal("demo", info.GetProperty("modo").GetString());
-        Assert.Equal(7, info.GetProperty("herramientas").GetArrayLength());
+        Assert.Equal(11, info.GetProperty("herramientas").GetArrayLength());
+        Assert.Equal(5, info.GetProperty("roles").GetArrayLength());
         Assert.True(info.GetProperty("sugerencias").GetArrayLength() >= 4);
+
+        var infoVentas = await _cliente.GetFromJsonAsync<JsonElement>("/api/info?rol=VENTAS");
+        Assert.Equal("VENTAS", infoVentas.GetProperty("rol").GetString());
+        var herramientasVentas = infoVentas.GetProperty("herramientas").EnumerateArray().Select(h => h.GetProperty("nombre").GetString()).ToList();
+        Assert.Contains("cuentas_por_cobrar", herramientasVentas);
+        Assert.DoesNotContain("proponer_reposicion", herramientasVentas);
+    }
+
+    [Fact]
+    public async Task ChatPorRolRestringePropuestasYRespondeNuevasConsultas()
+    {
+        var respuesta = await _cliente.PostAsJsonAsync("/api/chat", new { mensaje = "Genera una propuesta para reponer stock", rol = "VENTAS" });
+        Assert.Equal(HttpStatusCode.OK, respuesta.StatusCode);
+        var eventos = ParsearSse(await respuesta.Content.ReadAsStringAsync());
+        Assert.DoesNotContain(eventos, e => e.Evento == "propuesta");
+        var texto = string.Concat(eventos.Where(e => e.Evento == "texto").Select(e => e.Datos.GetProperty("delta").GetString()));
+        Assert.Contains("permiso", texto);
+
+        var cuentas = await EnviarChatAsync("¿Cuánto nos deben los clientes?");
+        Assert.Contains(cuentas, e => e.Evento == "tabla");
+        var textoCuentas = string.Concat(cuentas.Where(e => e.Evento == "texto").Select(e => e.Datos.GetProperty("delta").GetString()));
+        Assert.Contains("6,176.20", textoCuentas);
+
+        var requerimientos = await EnviarChatAsync("Genera una propuesta de requerimiento de compra");
+        Assert.Contains(requerimientos, e => e.Evento == "propuesta");
     }
 
     [Fact]

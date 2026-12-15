@@ -18,23 +18,31 @@ public static class ApiEndpoints
             modo = modelo is DemoChatModel ? "demo" : "anthropic",
         }));
 
-        app.MapGet("/api/info", (ToolRegistry herramientas, IChatModel modelo, IConfiguration configuracion) => Results.Ok(new
+        app.MapGet("/api/info", (ToolRegistry herramientas, IChatModel modelo, IConfiguration configuracion, string? rol) =>
         {
-            nombre = "Vulpex Asistente ERP",
-            version = "1.0.0",
-            modo = modelo is DemoChatModel ? "demo" : "anthropic",
-            proveedor = modelo is DemoChatModel ? "demo" : "anthropic",
-            modelo = modelo is DemoChatModel ? "demo-local" : configuracion["Asistente:Modelo"],
-            sugerencias = new[]
+            var rolNormalizado = Permisos.Normalizar(rol);
+            return Results.Ok(new
             {
-                "¿Cuánto vendimos este mes?",
-                "¿Qué productos tienen stock crítico?",
-                "¿Qué equipos están en taller?",
-                "¿Qué órdenes de compra vencen pronto?",
-                "Genera una propuesta para reponer stock",
-            },
-            herramientas = herramientas.Definiciones.Select(h => new { nombre = h.Name, descripcion = h.Description }),
-        }));
+                nombre = "Vulpex Asistente ERP",
+                version = "1.0.0",
+                modo = modelo is DemoChatModel ? "demo" : "anthropic",
+                proveedor = modelo is DemoChatModel ? "demo" : "anthropic",
+                modelo = modelo is DemoChatModel ? "demo-local" : configuracion["Asistente:Modelo"],
+                rol = rolNormalizado,
+                roles = Permisos.Roles,
+                sugerencias = new[]
+                {
+                    "¿Cuánto vendimos este mes?",
+                    "¿Qué productos tienen stock crítico?",
+                    "¿Cuánto nos deben los clientes?",
+                    "¿Qué órdenes de compra están pendientes?",
+                    "¿Qué requerimientos están pendientes?",
+                    "Genera una propuesta para reponer stock",
+                    "Genera una propuesta de requerimiento de compra",
+                },
+                herramientas = herramientas.DefinicionesPara(rolNormalizado).Select(h => new { nombre = h.Name, descripcion = h.Description }),
+            });
+        });
 
         app.MapPost("/api/chat", async (HttpContext contexto, ChatRequestDto? peticion, AssistantOrchestrator orquestador) =>
         {
@@ -62,7 +70,7 @@ public static class ApiEndpoints
 
             try
             {
-                await orquestador.EjecutarAsync(mensaje, peticion?.ConversacionId, EmitirAsync, ct);
+                await orquestador.EjecutarAsync(mensaje, peticion?.ConversacionId, EmitirAsync, ct, peticion?.Rol);
             }
             catch (OperationCanceledException)
             {

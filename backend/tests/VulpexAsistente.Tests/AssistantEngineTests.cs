@@ -39,6 +39,10 @@ public sealed class AssistantEngineTests : IDisposable
             new EquiposTool(_database),
             new OrdenesPorVencerTool(_database),
             new ProponerReposicionTool(_database),
+            new CuentasPorCobrarTool(_database),
+            new ComprasPendientesTool(_database),
+            new RequerimientosPendientesTool(_database),
+            new ProponerRequerimientoTool(),
             new DescribirTablasTool(_database),
             new ConsultarSqlTool(_executor),
         };
@@ -179,11 +183,43 @@ public sealed class AssistantEngineTests : IDisposable
     }
 
     [Fact]
-    public async Task TablasDisponiblesIncluyeLasCuatroTablasDemo()
+    public async Task TablasDisponiblesIncluyeLasSieteTablasDemo()
     {
         var resultado = await _registro.EjecutarAsync("describir_tablas", "{}", CancellationToken.None);
         Assert.NotNull(resultado.Tabla);
-        Assert.Equal(4, resultado.Tabla!.Filas.Count);
+        Assert.Equal(7, resultado.Tabla!.Filas.Count);
+    }
+
+    [Fact]
+    public async Task CuentasComprasYRequerimientosDevuelvenDatosDeDemo()
+    {
+        var cuentas = await _registro.EjecutarAsync("cuentas_por_cobrar", "{}", CancellationToken.None);
+        Assert.NotNull(cuentas.Tabla);
+        Assert.Equal(3, cuentas.Tabla!.Filas.Count);
+        using var cuentasJson = JsonDocument.Parse(cuentas.ContentJson);
+        Assert.Equal(6176.2, cuentasJson.RootElement.GetProperty("totalSaldo").GetDouble(), 1);
+
+        var compras = await _registro.EjecutarAsync("compras_pendientes", "{}", CancellationToken.None);
+        Assert.NotNull(compras.Tabla);
+        Assert.Equal(3, compras.Tabla!.Filas.Count);
+
+        var requerimientos = await _registro.EjecutarAsync("requerimientos_pendientes", "{}", CancellationToken.None);
+        Assert.NotNull(requerimientos.Tabla);
+        Assert.Equal(2, requerimientos.Tabla!.Filas.Count);
+    }
+
+    [Fact]
+    public async Task RolSinPermisoNoEjecutaPropuesta()
+    {
+        var eventos = new List<AssistantEvent>();
+        var resultado = await _orquestador.EjecutarAsync(
+            "Genera una propuesta para reponer stock",
+            null,
+            e => { eventos.Add(e); return Task.CompletedTask; },
+            CancellationToken.None,
+            "VENTAS");
+        Assert.DoesNotContain(eventos, e => e.Tipo == "propuesta");
+        Assert.Contains("permiso", resultado.Texto);
     }
 
     public void Dispose()

@@ -49,6 +49,14 @@
         </div>
       </div>
       <div class="acciones-cabecera">
+        <label class="selector-rol" title="Perfil de demostración con permisos distintos">
+          <span>Rol</span>
+          <select [value]="rol()" (change)="cambiarRol($any($event.target).value)" [disabled]="enviando()">
+            @for (r of roles(); track r) {
+              <option [value]="r">{{ r }}</option>
+            }
+          </select>
+        </label>
         <span class="chip-herramientas" [title]="descripcionHerramientas()">{{ info()?.herramientas?.length ?? 0 }} herramientas</span>
         <button class="btn-bandeja" type="button" (click)="bandejaAbierta.set(true)">
           Bandeja
@@ -106,6 +114,10 @@
               }
 
               @if (m.tabla; as tabla) {
+                <div class="tabla-acciones">
+                  <button class="btn-tabla" type="button" (click)="copiarTabla(tabla)">Copiar tabla</button>
+                  <button class="btn-tabla" type="button" (click)="descargarTablaCsv(tabla)">CSV</button>
+                </div>
                 <div class="tabla-envoltorio">
                   <table>
                     <caption>{{ tabla.titulo }}</caption>
@@ -184,6 +196,12 @@
         (keydown)="alPresionarTecla($event)"
         autocomplete="off"
       ></textarea>
+      <button class="btn-voz" type="button" [class.activo]="dictando()" (click)="dictar()" [disabled]="enviando()" aria-label="Dictar por voz" title="Dictar por voz">
+        {{ dictando() ? 'Escuchando' : 'Voz' }}
+      </button>
+      <button class="btn-voz" type="button" [class.activo]="leerRespuestas()" (click)="alternarLectura()" aria-label="Leer respuestas en voz alta" title="Leer respuestas en voz alta">
+        {{ leerRespuestas() ? 'Leer: sí' : 'Leer: no' }}
+      </button>
       <button class="btn-enviar" type="submit" [disabled]="enviando() || !entrada().trim()" aria-label="Enviar" title="Enviar">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-5.5 16-3.2-6.3L4 12z" fill="currentColor" /></svg>
       </button>

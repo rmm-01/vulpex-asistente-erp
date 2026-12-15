@@ -314,6 +314,15 @@
   background: linear-gradient(135deg, #2dd4bf, #3b82f6);
   color: #06121f;
 }
+.btn-voz { flex-shrink: 0; height: 36px; padding: 0 9px; border: 1px solid #253154; border-radius: 10px; background: transparent; color: #93a4c8; font-size: 11px; font-weight: 600; cursor: pointer; }
+.btn-voz:hover { border-color: rgba(45, 212, 191, 0.6); color: #eef3ff; }
+.btn-voz.activo { border-color: #2dd4bf; color: #2dd4bf; background: rgba(45, 212, 191, 0.12); }
+.btn-voz:disabled { opacity: 0.45; cursor: default; }
+.selector-rol { display: inline-flex; align-items: center; gap: 5px; color: #93a4c8; font-size: 11px; }
+.selector-rol select { height: 29px; padding: 0 7px; border: 1px solid #253154; border-radius: 8px; background: #101a33; color: #eef3ff; font-size: 11.5px; }
+.tabla-acciones { display: flex; justify-content: flex-end; gap: 6px; margin-top: 8px; }
+.btn-tabla { padding: 4px 9px; border: 1px solid #253154; border-radius: 8px; background: transparent; color: #93a4c8; font-size: 11px; cursor: pointer; }
+.btn-tabla:hover { border-color: #2dd4bf; color: #eef3ff; }
 .btn-enviar:disabled { opacity: 0.45; cursor: default; }
 .btn-enviar svg { width: 18px; height: 18px; margin-left: -1px; }
 .nota-pie { padding: 6px 14px 9px; margin: 0; text-align: center; font-size: 10.5px; color: #6f80a7; }

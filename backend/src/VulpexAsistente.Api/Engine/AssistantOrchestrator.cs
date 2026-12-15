@@ -39,9 +39,11 @@ public sealed class AssistantOrchestrator
         string pregunta,
         string? conversacionId,
         Func<AssistantEvent, Task> emitir,
-        CancellationToken ct)
+        CancellationToken ct,
+        string? rol = null)
     {
         var conversacion = _conversaciones.ObtenerOCrear(conversacionId);
+        var definiciones = _herramientas.DefinicionesPara(rol);
         await emitir(new AssistantEvent("inicio", new { conversacionId = conversacion.Id }));
 
         var historial = new List<ChatMessage>();
@@ -57,7 +59,7 @@ public sealed class AssistantOrchestrator
         {
             for (var vuelta = 0; vuelta < _maximoVueltas; vuelta++)
             {
-                var solicitud = new ChatRequest(PromptSistema, historial.ToList(), _herramientas.Definiciones);
+                var solicitud = new ChatRequest(PromptSistema, historial.ToList(), definiciones);
                 var turno = await _modelo.GenerarAsync(solicitud, ct);
 
                 if (!string.IsNullOrWhiteSpace(turno.Text))
@@ -84,6 +86,10 @@ public sealed class AssistantOrchestrator
                     ToolExecutionResult resultado;
                     try
                     {
+                        if (!_herramientas.Permitida(rol, llamada.Name))
+                        {
+                            throw new UnauthorizedAccessException($"El rol {Permisos.Normalizar(rol)} no tiene permiso para usar {llamada.Name}.");
+                        }
                         resultado = await _herramientas.EjecutarAsync(llamada.Name, llamada.ArgumentsJson, ct);
                     }
                     catch (Exception ex) when (ex is not OperationCanceledException)

@@ -5,6 +5,8 @@ export interface InfoAsistente {
   proveedor: string;
   modelo: string;
   sugerencias: string[];
+  rol?: string;
+  roles?: string[];
   herramientas: { nombre: string; descripcion: string }[];
 }
 
