@@ -1,0 +1,256 @@
+<div class="app">
+  <aside class="sidebar">
+    <div class="marca">
+      <span class="logo-caja">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4" opacity=".3" />
+          <path d="M32 7a25 25 0 0 1 21.6 12.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+          <circle cx="32" cy="32" r="8" fill="currentColor" />
+          <circle cx="51" cy="18" r="3.5" fill="currentColor" />
+        </svg>
+      </span>
+      <div>
+        <strong>Nexo</strong>
+        <span>Asistente ERP</span>
+      </div>
+    </div>
+
+    <button class="btn-primario" type="button" (click)="nuevaConversacion()" [disabled]="enviando()">
+      <span aria-hidden="true">+</span> Nueva conversación
+    </button>
+
+    <p class="seccion">Preguntas de ejemplo</p>
+    <div class="lista-sugerencias">
+      @for (sugerencia of sugerencias(); track sugerencia) {
+        <button class="btn-sugerencia" type="button" (click)="enviar(sugerencia)" [disabled]="enviando()">
+          {{ sugerencia }}
+        </button>
+      }
+    </div>
+
+    <p class="seccion">Cómo funciona</p>
+    <div class="nota-demo">
+      El modelo decide qué herramienta usar, el backend consulta la base SQLite en modo solo lectura y las escrituras quedan como propuestas pendientes de aprobación.
+    </div>
+
+    <div class="pie-sidebar">
+      <span class="punto-estado"></span>
+      <span>{{ info()?.nombre ?? 'Nexo Asistente ERP' }} v{{ info()?.version ?? '1.0.0' }}</span>
+    </div>
+  </aside>
+
+  <main class="principal">
+    <header class="cabecera">
+      <div class="titulo-cabecera">
+        <span class="logo-mini">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4" opacity=".3" />
+            <path d="M32 7a25 25 0 0 1 21.6 12.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+            <circle cx="32" cy="32" r="8" fill="currentColor" />
+            <circle cx="51" cy="18" r="3.5" fill="currentColor" />
+          </svg>
+        </span>
+        <div class="titulo-texto">
+          <strong>Nexo Asistente ERP</strong>
+          <span>
+            <span class="punto-estado"></span>
+            Modo {{ info()?.modo ?? 'demo' }} · {{ info()?.modelo ?? 'demo-local' }}
+          </span>
+        </div>
+      </div>
+      <div class="acciones-cabecera">
+        <span class="chip-herramientas" [title]="descripcionHerramientas()">{{ info()?.herramientas?.length ?? 0 }} herramientas</span>
+        <button class="btn-bandeja" type="button" (click)="bandejaAbierta.set(true)">
+          Bandeja
+          @if (pendientes() > 0) {
+            <span class="badge">{{ pendientes() }}</span>
+          }
+        </button>
+      </div>
+    </header>
+
+    <section #scroller class="mensajes" aria-live="polite">
+      @if (mensajes().length === 0) {
+        <div class="bienvenida">
+          <span class="logo-grande">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4" opacity=".3" />
+              <path d="M32 7a25 25 0 0 1 21.6 12.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+              <circle cx="32" cy="32" r="8" fill="currentColor" />
+              <circle cx="51" cy="18" r="3.5" fill="currentColor" />
+            </svg>
+          </span>
+          <h1>¿Qué quieres revisar del ERP?</h1>
+          <p>
+            Consulta ventas, stock, equipos u órdenes de compra y aprueba propuestas.
+            Todo corre en local con datos ficticios.
+          </p>
+          <div class="chips">
+            @for (sugerencia of sugerencias(); track sugerencia) {
+              <button class="chip" type="button" (click)="enviar(sugerencia)" [disabled]="enviando()">
+                {{ sugerencia }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+
+      @for (m of mensajes(); track m.id) {
+        @if (m.rol === 'usuario') {
+          <div class="mensaje mensaje-usuario">
+            <div class="burbuja-usuario">{{ m.texto }}</div>
+          </div>
+        } @else {
+          <div class="mensaje mensaje-asistente">
+            <span class="avatar-asistente" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="4" opacity=".3" />
+                <path d="M32 7a25 25 0 0 1 21.6 12.5" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+                <circle cx="32" cy="32" r="8" fill="currentColor" />
+                <circle cx="51" cy="18" r="3.5" fill="currentColor" />
+              </svg>
+            </span>
+            <div class="contenido-asistente">
+              @if (m.herramientas.length > 0) {
+                <div class="herramientas-lista">
+                  @for (h of m.herramientas; track $index) {
+                    <span class="herramienta" [class.herramienta-error]="h.estado === 'error'" [title]="h.mensaje ?? ''">
+                      <i></i>{{ h.nombre }} · {{ h.estado }}
+                    </span>
+                  }
+                </div>
+              }
+
+              @if (m.texto) {
+                <p class="texto-respuesta">{{ m.texto }}</p>
+              }
+
+              @if (m.tabla; as tabla) {
+                <div class="tabla-envoltorio">
+                  <table>
+                    <caption>{{ tabla.titulo }}</caption>
+                    <thead>
+                      <tr>
+                        @for (columna of tabla.columnas; track $index) {
+                          <th scope="col">{{ columna }}</th>
+                        }
+                      </tr>
+                    </thead>
+                    <tbody>
+                      @for (fila of tabla.filas; track $index) {
+                        <tr>
+                          @for (celda of fila; track $index) {
+                            <td>{{ celda }}</td>
+                          }
+                        </tr>
+                      }
+                    </tbody>
+                  </table>
+                </div>
+              }
+
+              @if (m.propuesta; as p) {
+                <article class="propuesta" [attr.data-estado]="p.estado">
+                  <div class="propuesta-cabecera">
+                    <div class="propuesta-etiqueta">
+                      @if (p.estado === 'pendiente') { Propuesta pendiente }
+                      @if (p.estado === 'aprobada') { Propuesta aprobada }
+                      @if (p.estado === 'rechazada') { Propuesta rechazada }
+                    </div>
+                    <h3>{{ p.titulo }}</h3>
+                    <p class="propuesta-detalle">{{ p.detalle }}</p>
+                  </div>
+                  <ul class="propuesta-items">
+                    @for (item of p.items; track $index) {
+                      <li>{{ item.descripcion }} · {{ item.cantidad }} u. <small>{{ item.motivo }}</small></li>
+                    }
+                  </ul>
+                  <div class="propuesta-acciones">
+                    <button class="btn-aprobar" type="button" [disabled]="p.estado !== 'pendiente' || decidiendoId() === p.id" (click)="decidir(p, 'aprobar')">
+                      Aprobar
+                    </button>
+                    <button class="btn-rechazar" type="button" [disabled]="p.estado !== 'pendiente' || decidiendoId() === p.id" (click)="decidir(p, 'rechazar')">
+                      Rechazar
+                    </button>
+                    <span class="propuesta-estado">{{ p.id }} · sin acciones reales</span>
+                  </div>
+                </article>
+              }
+
+              @if (m.error) {
+                <p class="texto-error">{{ m.error }}</p>
+              }
+
+              @if (m.pensando && !m.texto && !m.tabla && !m.propuesta && !m.error) {
+                <div class="pensando" aria-label="Pensando">
+                  <span></span><span></span><span></span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      }
+    </section>
+
+    <form class="formulario" (submit)="enviarPorFormulario($event)">
+      <label class="sr-only" for="entrada-chat">Escribe tu pregunta</label>
+      <textarea
+        id="entrada-chat"
+        rows="1"
+        maxlength="2000"
+        placeholder="Pregunta sobre ventas, stock, equipos u órdenes…"
+        [value]="entrada()"
+        (input)="alEscribir($event)"
+        (keydown)="alPresionarTecla($event)"
+        autocomplete="off"
+      ></textarea>
+      <button class="btn-enviar" type="submit" [disabled]="enviando() || !entrada().trim()" aria-label="Enviar" title="Enviar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-5.5 16-3.2-6.3L4 12z" fill="currentColor" /></svg>
+      </button>
+    </form>
+    <p class="nota-pie">Proveedor {{ info()?.proveedor ?? 'demo' }} · datos ficticios · SQL solo lectura · propuestas con aprobación</p>
+  </main>
+
+  @if (bandejaAbierta()) {
+    <div class="drawer-fondo" (click)="bandejaAbierta.set(false)"></div>
+    <aside class="drawer" aria-label="Bandeja de propuestas">
+      <header class="drawer-cabecera">
+        <div>
+          <h2>Bandeja de propuestas</h2>
+          <p>{{ pendientes() }} pendiente(s) · {{ propuestas().length }} en total</p>
+        </div>
+        <button class="btn-cerrar" type="button" (click)="bandejaAbierta.set(false)" aria-label="Cerrar bandeja">✕</button>
+      </header>
+      <div class="drawer-cuerpo">
+        @if (propuestas().length === 0) {
+          <p class="vacio">Todavía no hay propuestas. Pide: «Genera una propuesta para reponer stock».</p>
+        }
+        @for (p of propuestas(); track p.id) {
+          <article class="tarjeta-bandeja" [attr.data-estado]="p.estado">
+            <div class="tarjeta-fila">
+              <span class="estado-chip">{{ p.estado }}</span>
+              <span class="id-chip">{{ p.id }}</span>
+            </div>
+            <h3>{{ p.titulo }}</h3>
+            <p>{{ p.detalle }}</p>
+            <ul>
+              @for (item of p.items; track $index) {
+                <li>{{ item.descripcion }} · {{ item.cantidad }} u.</li>
+              }
+            </ul>
+            @if (p.estado === 'pendiente') {
+              <div class="tarjeta-acciones">
+                <button class="btn-aprobar" type="button" [disabled]="decidiendoId() === p.id" (click)="decidir(p, 'aprobar')">Aprobar</button>
+                <button class="btn-rechazar" type="button" [disabled]="decidiendoId() === p.id" (click)="decidir(p, 'rechazar')">Rechazar</button>
+              </div>
+            }
+          </article>
+        }
+      </div>
+    </aside>
+  }
+
+  @if (toast(); as mensaje) {
+    <div class="toast" role="status">{{ mensaje }}</div>
+  }
+</div>

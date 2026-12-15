@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" width="1040" height="520" font-family="Segoe UI, system-ui, sans-serif">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#101b33"/>
+    </linearGradient>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f93c2"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="520" rx="18" fill="url(#fondo)"/>
+  <text x="34" y="46" fill="#eef3ff" font-size="22" font-weight="700">Nexo Asistente ERP · arquitectura</text>
+  <text x="34" y="70" fill="#93a4c8" font-size="13">Angular + .NET minimal API + SQLite solo lectura · streaming SSE · propuestas con aprobación</text>
+
+  <rect x="34" y="110" width="240" height="160" rx="14" fill="#17203a" stroke="#2dd4bf" stroke-opacity=".55"/>
+  <text x="52" y="140" fill="#eef3ff" font-size="15" font-weight="700">Frontend · Angular 22</text>
+  <text x="52" y="164" fill="#aebce0" font-size="12">Signals · control flow</text>
+  <text x="52" y="184" fill="#93a4c8" font-size="11.5">chat · tablas · tarjetas</text>
+  <text x="52" y="202" fill="#93a4c8" font-size="11.5">bandeja de propuestas</text>
+  <text x="52" y="220" fill="#93a4c8" font-size="11.5">parser SSE con fetch</text>
+  <text x="52" y="238" fill="#93a4c8" font-size="11.5">proxy /api en desarrollo</text>
+
+  <rect x="370" y="110" width="300" height="160" rx="14" fill="#17203a" stroke="#5b8cff" stroke-opacity=".55"/>
+  <text x="388" y="140" fill="#eef3ff" font-size="15" font-weight="700">API .NET 10</text>
+  <text x="388" y="164" fill="#aebce0" font-size="12">/api/chat · SSE</text>
+  <text x="388" y="184" fill="#93a4c8" font-size="11.5">/api/propuestas · decidir</text>
+  <text x="388" y="202" fill="#93a4c8" font-size="11.5">/api/info · /api/salud</text>
+  <text x="388" y="220" fill="#93a4c8" font-size="11.5">CORS acotado</text>
+  <text x="388" y="238" fill="#93a4c8" font-size="11.5">estáticos de Angular (opcional)</text>
+
+  <rect x="756" y="110" width="250" height="160" rx="14" fill="#17203a" stroke="#f5a524" stroke-opacity=".55"/>
+  <text x="774" y="140" fill="#eef3ff" font-size="15" font-weight="700">Orquestador</text>
+  <text x="774" y="164" fill="#aebce0" font-size="12">bucle de herramientas</text>
+  <text x="774" y="184" fill="#93a4c8" font-size="11.5">historial por conversación</text>
+  <text x="774" y="202" fill="#93a4c8" font-size="11.5">tope de pasos</text>
+  <text x="774" y="220" fill="#93a4c8" font-size="11.5">eventos SSE + propuestas</text>
+
+  <rect x="370" y="340" width="300" height="130" rx="14" fill="#17203a" stroke="#8b5cf6" stroke-opacity=".55"/>
+  <text x="388" y="370" fill="#eef3ff" font-size="15" font-weight="700">Modelo</text>
+  <text x="388" y="394" fill="#aebce0" font-size="12">DemoChatModel (determinista)</text>
+  <text x="388" y="414" fill="#93a4c8" font-size="11.5">o AnthropicChatModel</text>
+  <text x="388" y="432" fill="#93a4c8" font-size="11.5">Messages API + tool use</text>
+  <text x="388" y="450" fill="#93a4c8" font-size="11.5">mismo contrato IChatModel</text>
+
+  <rect x="756" y="340" width="250" height="130" rx="14" fill="#17203a" stroke="#34d399" stroke-opacity=".55"/>
+  <text x="774" y="370" fill="#eef3ff" font-size="15" font-weight="700">Herramientas + datos</text>
+  <text x="774" y="394" fill="#aebce0" font-size="12">7 herramientas fijas</text>
+  <text x="774" y="414" fill="#93a4c8" font-size="11.5">SqlReadOnlyGuard</text>
+  <text x="774" y="432" fill="#93a4c8" font-size="11.5">conexión SQLite ReadOnly</text>
+  <text x="774" y="450" fill="#93a4c8" font-size="11.5">datos ficticios + límite de filas</text>
+
+  <rect x="34" y="340" width="240" height="130" rx="14" fill="#17203a" stroke="#34d399" stroke-opacity=".4"/>
+  <text x="52" y="370" fill="#eef3ff" font-size="15" font-weight="700">Propuestas</text>
+  <text x="52" y="394" fill="#aebce0" font-size="12">ProposalStore en memoria</text>
+  <text x="52" y="414" fill="#93a4c8" font-size="11.5">pendiente → aprobada</text>
+  <text x="52" y="432" fill="#93a4c8" font-size="11.5">o rechazada</text>
+  <text x="52" y="450" fill="#93a4c8" font-size="11.5">sin ejecutar escrituras reales</text>
+
+  <line x1="274" y1="170" x2="370" y2="170" stroke="#7f93c2" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <text x="280" y="160" fill="#7f93c2" font-size="11">HTTP + SSE</text>
+  <line x1="670" y1="170" x2="756" y2="170" stroke="#7f93c2" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <line x1="880" y1="270" x2="560" y2="340" stroke="#7f93c2" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <text x="700" y="316" fill="#7f93c2" font-size="11">tool calls</text>
+  <line x1="880" y1="470" x2="880" y2="470" stroke="#7f93c2" stroke-width="1.6"/>
+  <line x1="670" y1="405" x2="756" y2="405" stroke="#7f93c2" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <line x1="756" y1="430" x2="670" y2="430" stroke="#34d399" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <line x1="756" y1="220" x2="756" y2="300" stroke="#f5a524" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#flecha)"/>
+  <line x1="370" y1="405" x2="274" y2="405" stroke="#34d399" stroke-width="1.6" marker-end="url(#flecha)"/>
+  <text x="280" y="395" fill="#7f93c2" font-size="11">propuesta</text>
+</svg>
