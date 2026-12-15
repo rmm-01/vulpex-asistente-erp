@@ -6,10 +6,6 @@ Proyecto de portafolio, creado desde cero con una marca genérica y sin datos ni
 
 ![Recorrido por el asistente ERP: ventas, propuesta de reposición, bandeja y aprobación](docs/demo.gif)
 
-_Recorrido real de la demo local: consulta de ventas, propuesta de reposición, bandeja y aprobación._
-
-![Captura del chat](docs/captura-chat.png)
-
 ![Arquitectura](docs/arquitectura.svg)
 
 ## Qué incluye
