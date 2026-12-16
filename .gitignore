@@ -1,7 +1,6 @@
 # .NET
 backend/**/bin/
 backend/**/obj/
-backend/**/data/
 *.db
 
 # Angular
