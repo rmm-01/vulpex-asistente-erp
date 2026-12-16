@@ -4,6 +4,7 @@ Asistente de gestión para un ERP de demostración: recibe preguntas en lenguaje
 
 Proyecto de portafolio, creado desde cero con una marca genérica y sin datos ni servicios externos obligatorios.
 
+[![CI](https://github.com/rmm-01/vulpex-asistente-erp/actions/workflows/ci.yml/badge.svg)](https://github.com/rmm-01/vulpex-asistente-erp/actions/workflows/ci.yml)
 [![Demo web](https://img.shields.io/badge/demo%20web-GitHub%20Pages-2F80ED?style=flat-square&logo=githubpages&logoColor=white)](https://rmm-01.github.io/vulpex-asistente-erp/)
 
 ## Probar ahora
