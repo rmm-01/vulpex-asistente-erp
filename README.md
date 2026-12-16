@@ -4,9 +4,12 @@ Asistente de gestión para un ERP de demostración: recibe preguntas en lenguaje
 
 Proyecto de portafolio, creado desde cero con una marca genérica y sin datos ni servicios externos obligatorios.
 
+[![Demo web](https://img.shields.io/badge/demo%20web-GitHub%20Pages-2F80ED?style=flat-square&logo=githubpages&logoColor=white)](https://rmm-01.github.io/vulpex-asistente-erp/)
+
 ## Probar ahora
 
-- **Requisitos**: .NET SDK 10 y Node.js 20+.
+- **Demo web en línea**: [rmm-01.github.io/vulpex-asistente-erp](https://rmm-01.github.io/vulpex-asistente-erp/). Corre 100 % en el navegador con backend simulado y datos ficticios; las propuestas viven en memoria.
+- **Requisitos locales**: .NET SDK 10 y Node.js 20+.
 - **Dos terminales**: backend `cd backend && dotnet run --project src/VulpexAsistente.Api --urls http://127.0.0.1:5080`; frontend `cd frontend && npm install && npm start` y abre `http://localhost:4200`.
 - **Una sola URL**: compila `cd frontend && npm run build`, luego `cd ../backend && dotnet run --project src/VulpexAsistente.Api --urls http://127.0.0.1:5080` y abre `http://127.0.0.1:5080`.
 - Corre en modo **demo** local con datos ficticios y roles de demostración, sin API keys. El historial y las propuestas viven en memoria: **Nueva conversación** inicia un chat nuevo y reiniciar el backend limpia todo.
