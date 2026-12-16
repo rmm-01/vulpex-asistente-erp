@@ -4,7 +4,16 @@ Asistente de gestión para un ERP de demostración: recibe preguntas en lenguaje
 
 Proyecto de portafolio, creado desde cero con una marca genérica y sin datos ni servicios externos obligatorios.
 
+## Probar ahora
+
+- **Requisitos**: .NET SDK 10 y Node.js 20+.
+- **Dos terminales**: backend `cd backend && dotnet run --project src/VulpexAsistente.Api --urls http://127.0.0.1:5080`; frontend `cd frontend && npm install && npm start` y abre `http://localhost:4200`.
+- **Una sola URL**: compila `cd frontend && npm run build`, luego `cd ../backend && dotnet run --project src/VulpexAsistente.Api --urls http://127.0.0.1:5080` y abre `http://127.0.0.1:5080`.
+- Corre en modo **demo** local con datos ficticios y roles de demostración, sin API keys. El historial y las propuestas viven en memoria: **Nueva conversación** inicia un chat nuevo y reiniciar el backend limpia todo.
+
 ![Recorrido por el asistente ERP: ventas, propuesta de reposición, bandeja y aprobación](docs/demo.gif)
+
+![Chat del asistente ERP con ventas del mes y tabla](docs/captura-chat.png)
 
 ![Arquitectura](docs/arquitectura.svg)
 
@@ -124,7 +133,7 @@ backend/
       Tools/                   Herramientas fijas y de SQL
     Endpoints/ApiEndpoints.cs  Rutas HTTP y streaming SSE
     Models/ChatModels.cs       DTOs y modelos internos
-  tests/VulpexAsistente.Tests/   Pruebas xUnit (35)
+  tests/VulpexAsistente.Tests/   Pruebas xUnit (38)
 frontend/
   src/app/
     app.ts / app.html / app.css  UI Angular con signals
